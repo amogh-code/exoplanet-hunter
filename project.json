@@ -1,0 +1,35 @@
+{
+  "title": "Exoplanet hunter",
+  "words": "Planet finder",
+  "line": "Find real planets in real starlight by hand, then search 207,617 stars live.",
+  "section": "space",
+  "wow": 3,
+  "play": "play.html",
+  "what": ["Find real planets hiding in the light of real stars. You start with your hands: turn a dial, match a shadow, rub out starspots, catch the impostors.", "Then an engine does the same thing billions of times faster, on any of the 207,617 stars NASA's Kepler telescope watched. The light comes straight from NASA's public archive into your browser. There is no AI inside, only arithmetic you have already done by hand."],
+  "pictures": [
+    { "src": "shots/kepler90.jpg", "say": "Eight planets, one click" },
+    { "src": "shots/dial.jpg", "say": "Stand the line up straight" },
+    { "src": "shots/sky.jpg", "say": "Every star Kepler watched" },
+    { "src": "shots/liar.jpg", "say": "Catch the impostor" },
+    { "src": "shots/spots.jpg", "say": "A planet behind starspots" },
+    { "src": "shots/hide.jpg", "say": "Why Earth stays hidden" }
+  ],
+  "use": ["Drag the planet across the star. That dip in the light is the whole trick.", "Play the plates in order. Each one adds one idea: orbit, size, starspots, many planets, impostors, blind spots.", "Pick any star on the map and press Hunt here. Or press Let the engine do it and watch it find all eight planets of Kepler-90.", "Open the last plate to see every hit and miss against NASA's list. Tap any dot to run that star again. You can also drop your own Kepler light files on the page."],
+  "built": ["The engine is a small C program compiled to WebAssembly, about 14 KB. It runs on several processor cores at once and tries around two to three billion orbits for one star.", "First it flattens the star's own flickering with a sliding average that ignores outliers. Then it uses fast folding: it adds up the light at every possible orbit while reusing sums, instead of starting again each time. A signal must survive having its single best dip thrown away, which removes one-off glitches.", "Each find is fitted with the real shape of a round planet crossing a star that is dimmer at its edge. Then eight questions try to prove it is a pair of stars. Found planets are hidden and the search repeats, until nothing is left.", "The look is a photographic glass plate, the way astronomers stored the sky for a century: black stars on pale glass. When you find something the plate turns positive, and the only colour is the star's own."],
+  "stack": [
+    { "name": "C and WebAssembly SIMD", "why": "searches billions of orbits in seconds" },
+    { "name": "Web Workers", "why": "use every processor core without freezing the page" },
+    { "name": "WebGL 2", "why": "draws 65,000 brightness readings as a river, and 207,617 stars as a map" },
+    { "name": "Plain JavaScript", "why": "no framework, no build step, no server" }
+  ],
+  "research": [
+    { "text": "Kepler's light curves are open to anyone and can be read straight from a browser, so nothing had to be copied to a server.", "source": "NASA Kepler data on the Registry of Open Data on AWS", "url": "https://registry.opendata.aws/kepler/" },
+    { "text": "Fast folding makes a full search possible in a browser.", "source": "Shahaf and others, fBLS, 2022", "url": "https://arxiv.org/abs/2204.02398" },
+    { "text": "A Tukey biweight filter about three times wider than the dip keeps the most planets.", "source": "Hippke and others, Wotan, 2019", "url": "https://arxiv.org/abs/1906.00966" },
+    { "text": "The exact shape of a planet crossing a star with a dim edge.", "source": "Mandel and Agol, 2002", "url": "https://arxiv.org/abs/astro-ph/0210099" },
+    { "text": "The questions Kepler's own team used to throw out impostors.", "source": "Thompson and others, Kepler DR25, 2018", "url": "https://arxiv.org/abs/1710.06758" },
+    { "text": "Kepler-90's eighth planet, first found with a neural network. This engine finds it with sums.", "source": "Shallue and Vanderburg, 2018", "url": "https://arxiv.org/abs/1712.05044" }
+  ],
+  "limits": ["It cannot confirm a new planet. That takes other telescopes.", "It cannot hear an Earth around a star like the Sun, and it misses anything that crossed fewer than three times.", "Young stars covered in spots defeat it, and some blended pairs of stars fool it.", "It was tested in Chrome at laptop and phone sizes, not on a real phone or in Safari."],
+  "know": ["A planet is a shadow that keeps its appointments.", "Half of the best shadows are two stars pretending.", "Nobody has found a true twin of Earth. Yet."]
+}
